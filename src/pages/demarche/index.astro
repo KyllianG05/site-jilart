@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { MATERIALS_PHILOSOPHY, SITE_INFO } from '../../data/site';
+import { withBase } from '../../utils/url';
 ---
 
 <BaseLayout
@@ -52,25 +53,25 @@ import { MATERIALS_PHILOSOPHY, SITE_INFO } from '../../data/site';
         <div class="space-y-6 lg:col-span-5">
           <div class="overflow-hidden rounded-2xl border border-kraft/70 bg-linen-deep p-3 shadow-md">
             <img
-              src="/images/artist/hero-jil-clean.jpg"
+              src={withBase('/images/artist/hero-jil-clean.jpg')}
               alt="Jil dans la nature provençale"
               loading="lazy"
               class="w-full rounded-xl object-cover"
             />
           </div>
           <div class="grid grid-cols-2 gap-4">
-            <a href="/galerie/?oeuvre=jane" class="group overflow-hidden rounded-xl border border-kraft/60 bg-linen-deep p-2">
+            <a href={withBase('/galerie/?oeuvre=jane')} class="group overflow-hidden rounded-xl border border-kraft/60 bg-linen-deep p-2">
               <img
-                src="/images/oeuvres/portraits/jane.jpg"
+                src={withBase('/images/oeuvres/portraits/jane.jpg')}
                 alt="Portrait de Jane Goodall sur carton cannelé"
                 loading="lazy"
                 class="aspect-[3/4] w-full rounded-lg object-cover transition group-hover:scale-105"
               />
               <p class="mt-2 text-center text-xs font-medium text-ink">« Jane… » · Carton kraft</p>
             </a>
-            <a href="/galerie/?oeuvre=rage" class="group overflow-hidden rounded-xl border border-kraft/60 bg-linen-deep p-2">
+            <a href={withBase('/galerie/?oeuvre=rage')} class="group overflow-hidden rounded-xl border border-kraft/60 bg-linen-deep p-2">
               <img
-                src="/images/oeuvres/je-sais/rage.jpg"
+                src={withBase('/images/oeuvres/je-sais/rage.jpg')}
                 alt="Rage — Aigle sur bois brut"
                 loading="lazy"
                 class="aspect-[3/4] w-full rounded-lg object-cover transition group-hover:scale-105"
@@ -116,7 +117,7 @@ import { MATERIALS_PHILOSOPHY, SITE_INFO } from '../../data/site';
 
       <div class="mt-12 text-center">
         <a
-          href="/galerie/"
+          href={withBase('/galerie/')}
           class="inline-flex items-center gap-2 rounded-full bg-ink px-8 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-linen transition hover:bg-ochre"
         >
           Explorer les œuvres en galerie →

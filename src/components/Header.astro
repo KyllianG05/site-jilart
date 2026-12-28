@@ -1,5 +1,6 @@
 ---
 import { SITE_INFO } from '../data/site';
+import { withBase } from '../utils/url';
 
 interface Props {
   currentPath: string;
@@ -9,17 +10,22 @@ interface Props {
 const { currentPath } = Astro.props;
 
 const navLinks = [
-  { href: '/', label: 'Accueil' },
-  { href: '/galerie/', label: 'Galerie (56)' },
-  { href: '/demarche/', label: 'Démarche & Matières' },
-  { href: '/#expositions', label: 'Expositions 2026' },
-  { href: '/contact/', label: 'Contact' },
+  { href: withBase('/'), raw: '/', label: 'Accueil' },
+  { href: withBase('/galerie/'), raw: '/galerie/', label: 'Galerie (56)' },
+  { href: withBase('/demarche/'), raw: '/demarche/', label: 'Démarche & Matières' },
+  { href: withBase('/#expositions'), raw: '/#expositions', label: 'Expositions 2026' },
+  { href: withBase('/contact/'), raw: '/contact/', label: 'Contact' },
 ];
 
-function isActive(href: string) {
-  if (href === '/') return currentPath === '/';
-  if (href.startsWith('/#')) return false;
-  return currentPath.startsWith(href.replace(/\/$/, ''));
+const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+const normalizedCurrent = basePrefix && currentPath.startsWith(basePrefix)
+  ? currentPath.slice(basePrefix.length) || '/'
+  : currentPath;
+
+function isActive(raw: string) {
+  if (raw === '/') return normalizedCurrent === '/';
+  if (raw.startsWith('/#')) return false;
+  return normalizedCurrent.startsWith(raw.replace(/\/$/, ''));
 }
 ---
 
@@ -30,12 +36,12 @@ function isActive(href: string) {
   <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8 lg:px-10">
     <!-- Identité / Signature Jil -->
     <a
-      href="/"
+      href={withBase('/')}
       class="group flex items-center gap-3.5 focus:outline-none"
       aria-label="Jil Artiste Peintre — Retour à l'accueil"
     >
       <img
-        src="/images/brand/logo-jil-dark.png"
+        src={withBase('/images/brand/logo-jil-dark.png')}
         alt="Signature Jil Artiste Peintre"
         width="54"
         height="59"
@@ -55,7 +61,7 @@ function isActive(href: string) {
     <nav class="hidden items-center gap-7 md:flex" aria-label="Navigation principale">
       {
         navLinks.map((item) => {
-          const active = isActive(item.href);
+          const active = isActive(item.raw);
           return (
             <a
               href={item.href}
@@ -90,7 +96,7 @@ function isActive(href: string) {
         </svg>
       </a>
       <a
-        href="/contact/"
+        href={withBase('/contact/')}
         class="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-linen transition hover:bg-ochre"
       >
         Acquérir / Écrire
@@ -135,7 +141,7 @@ function isActive(href: string) {
       }
       <div class="mt-4 flex flex-wrap items-center gap-3 border-t border-kraft/40 pt-5">
         <a
-          href="/contact/"
+          href={withBase('/contact/')}
           class="inline-flex items-center justify-center rounded-full bg-ink px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-linen"
         >
           Demande d’acquisition

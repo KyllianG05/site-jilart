@@ -1,3 +1,5 @@
+import { withBase } from '../utils/url';
+
 export interface Exhibition {
   id: string;
   type: string;
@@ -98,7 +100,7 @@ export const MATERIALS_PHILOSOPHY = [
     subtitle: 'Déchirer pour révéler la structure interne',
     description:
       'Issu d’emballages récupérés, le carton kraft est travaillé à la main, pelé par strates afin de dévoiler le rythme graphique de ses cannelures. Sa teinte chaude devient peau, roche ou lumière.',
-    sampleImage: '/images/oeuvres/fames/symbiose.jpg',
+    sampleImage: withBase('/images/oeuvres/fames/symbiose.jpg'),
     sampleTitle: 'Symbiose… (81,5 × 82 cm)',
   },
   {
@@ -107,7 +109,7 @@ export const MATERIALS_PHILOSOPHY = [
     subtitle: 'Les veines et les nœuds comme mémoire du vivant',
     description:
       'Planches assemblées, bois de récupération aux rainures franches ou bois sombre : la fibre guide le geste, absorbe les lavis et contraste avec la vivacité des projections d’acrylique.',
-    sampleImage: '/images/oeuvres/je-sais/crepuscule.jpg',
+    sampleImage: withBase('/images/oeuvres/je-sais/crepuscule.jpg'),
     sampleTitle: 'Crépuscule… (125 × 73 cm)',
   },
   {
@@ -116,7 +118,7 @@ export const MATERIALS_PHILOSOPHY = [
     subtitle: 'De l’intime 20 × 20 cm aux fresques manifestes 100 × 150 cm',
     description:
       'Sur châssis entoilé, Jil déploie aussi bien des miniatures vibrantes que de grands formats narratifs questionnant frontalement l’empreinte humaine sur la beauté fragile du monde.',
-    sampleImage: '/images/oeuvres/grands-formats/fragile.jpg',
+    sampleImage: withBase('/images/oeuvres/grands-formats/fragile.jpg'),
     sampleTitle: 'Fragile… (100 × 150 cm)',
   },
 ] as const;

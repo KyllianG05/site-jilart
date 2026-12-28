@@ -1,5 +1,6 @@
 ---
 import { SITE_INFO } from '../data/site';
+import { withBase } from '../utils/url';
 const currentYear = new Date().getFullYear();
 ---
 
@@ -8,9 +9,9 @@ const currentYear = new Date().getFullYear();
     <div class="grid gap-12 md:grid-cols-12">
       <!-- Colonne Signature -->
       <div class="md:col-span-5">
-        <a href="/" class="inline-flex items-center gap-4">
+        <a href={withBase('/')} class="inline-flex items-center gap-4">
           <img
-            src="/images/brand/logo-jil-light.png"
+            src={withBase('/images/brand/logo-jil-light.png')}
             alt="Signature Jil Artiste Peintre"
             width="64"
             height="70"
@@ -43,13 +44,13 @@ const currentYear = new Date().getFullYear();
           Explorer
         </h3>
         <ul class="mt-5 space-y-3 text-sm text-linen/80">
-          <li><a href="/" class="transition hover:text-gold">Accueil</a></li>
-          <li><a href="/galerie/" class="transition hover:text-gold">Galerie complète (56 œuvres)</a></li>
-          <li><a href="/galerie/#Je-sais" class="transition hover:text-gold">Série « Je sais… »</a></li>
-          <li><a href="/galerie/#Femmes" class="transition hover:text-gold">Séries « Femmes & F’Âmes »</a></li>
-          <li><a href="/galerie/#Nature" class="transition hover:text-gold">Séries « Montagnes & Grands formats »</a></li>
-          <li><a href="/galerie/#Portraits" class="transition hover:text-gold">Série « Portraits engagés »</a></li>
-          <li><a href="/demarche/" class="transition hover:text-gold">Démarche & Matières</a></li>
+          <li><a href={withBase('/')} class="transition hover:text-gold">Accueil</a></li>
+          <li><a href={withBase('/galerie/')} class="transition hover:text-gold">Galerie complète (56 œuvres)</a></li>
+          <li><a href={withBase('/galerie/#Je-sais')} class="transition hover:text-gold">Série « Je sais… »</a></li>
+          <li><a href={withBase('/galerie/#Femmes')} class="transition hover:text-gold">Séries « Femmes & F’Âmes »</a></li>
+          <li><a href={withBase('/galerie/#Nature')} class="transition hover:text-gold">Séries « Montagnes & Grands formats »</a></li>
+          <li><a href={withBase('/galerie/#Portraits')} class="transition hover:text-gold">Série « Portraits engagés »</a></li>
+          <li><a href={withBase('/demarche/')} class="transition hover:text-gold">Démarche & Matières</a></li>
         </ul>
       </div>
 
@@ -95,7 +96,7 @@ const currentYear = new Date().getFullYear();
 
         <div class="mt-7">
           <a
-            href="/contact/"
+            href={withBase('/contact/')}
             class="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-gold/10 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-linen transition hover:bg-gold hover:text-ink"
           >
             Écrire à l’artiste
@@ -108,8 +109,8 @@ const currentYear = new Date().getFullYear();
     <div class="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-linen/55 sm:flex-row">
       <p>© {currentYear} Jil Artiste Peintre — Tous droits réservés. Toute reproduction des œuvres est interdite.</p>
       <div class="flex items-center gap-6">
-        <a href="/mentions-legales/" class="transition hover:text-linen">Mentions légales & RGPD</a>
-        <a href="/contact/" class="transition hover:text-linen">Contact</a>
+        <a href={withBase('/mentions-legales/')} class="transition hover:text-linen">Mentions légales & RGPD</a>
+        <a href={withBase('/contact/')} class="transition hover:text-linen">Contact</a>
       </div>
     </div>
   </div>

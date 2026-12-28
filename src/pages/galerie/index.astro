@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GalleryExplorer from '../../components/GalleryExplorer';
 import { ARTWORKS } from '../../data/artworks';
+import { withBase } from '../../utils/url';
 ---
 
 <BaseLayout
@@ -49,7 +50,7 @@ import { ARTWORKS } from '../../data/artworks';
         </p>
       </div>
       <a
-        href="/contact/"
+        href={withBase('/contact/')}
         class="inline-flex shrink-0 items-center gap-2 rounded-full bg-ochre px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-linen transition hover:bg-ochre-hover"
       >
         Contacter Jil →

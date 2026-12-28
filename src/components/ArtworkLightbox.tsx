@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import type { Artwork, SupportType } from '../data/artworks';
 import { SERIES_MAP, SUPPORT_LABELS } from '../data/artworks';
+import { withBase } from '../utils/url';
 
 interface ArtworkLightboxProps {
   artwork: Artwork | null;
@@ -53,8 +54,8 @@ const ROOM_SCENES: RoomScene[] = [
     label: 'Salon Provençal · Chaux & Lin',
     shortLabel: 'Salon Lin',
     furnitureRef: 'Canapé 3 places · 215 cm',
-    image: '/images/rooms/salon-lin.jpg',
-    thumb: '/images/rooms/thumb-salon-lin.jpg',
+    image: withBase('/images/rooms/salon-lin.jpg'),
+    thumb: withBase('/images/rooms/thumb-salon-lin.jpg'),
     wallWidthCm: 312,
     defaultCenterY: 31,
     furnitureTopY: 56.5,
@@ -71,8 +72,8 @@ const ROOM_SCENES: RoomScene[] = [
     label: 'Séjour Minéral · Argile Sauge',
     shortLabel: 'Séjour Sauge',
     furnitureRef: 'Enfilade noyer · 190 cm',
-    image: '/images/rooms/enfilade-sauge.jpg',
-    thumb: '/images/rooms/thumb-enfilade-sauge.jpg',
+    image: withBase('/images/rooms/enfilade-sauge.jpg'),
+    thumb: withBase('/images/rooms/thumb-enfilade-sauge.jpg'),
     wallWidthCm: 312,
     defaultCenterY: 35,
     furnitureTopY: 65,
@@ -88,8 +89,8 @@ const ROOM_SCENES: RoomScene[] = [
     label: 'Galerie Contemporaine · Spot Musée',
     shortLabel: 'Galerie',
     furnitureRef: 'Banc de musée · 160 cm',
-    image: '/images/rooms/galerie-charbon.jpg',
-    thumb: '/images/rooms/thumb-galerie-charbon.jpg',
+    image: withBase('/images/rooms/galerie-charbon.jpg'),
+    thumb: withBase('/images/rooms/thumb-galerie-charbon.jpg'),
     wallWidthCm: 365,
     defaultCenterY: 37,
     furnitureTopY: 73,
@@ -106,8 +107,8 @@ const ROOM_SCENES: RoomScene[] = [
     label: 'Alcôve Méditerranéenne · Terre Cuite',
     shortLabel: 'Alcôve Ocre',
     furnitureRef: 'Méridienne rotin · 175 cm',
-    image: '/images/rooms/alcove-terracotta.jpg',
-    thumb: '/images/rooms/thumb-alcove-terracotta.jpg',
+    image: withBase('/images/rooms/alcove-terracotta.jpg'),
+    thumb: withBase('/images/rooms/thumb-alcove-terracotta.jpg'),
     wallWidthCm: 355,
     defaultCenterY: 32,
     furnitureTopY: 61,
@@ -248,8 +249,8 @@ export default function ArtworkLightbox({
 
   const edgeColors = SUPPORT_EDGE_COLOR[artwork.support];
   const contactHref = artwork.sold
-    ? `/contact/?oeuvre=${encodeURIComponent(artwork.id)}&commande=1`
-    : `/contact/?oeuvre=${encodeURIComponent(artwork.id)}`;
+    ? withBase(`/contact/?oeuvre=${encodeURIComponent(artwork.id)}&commande=1`)
+    : withBase(`/contact/?oeuvre=${encodeURIComponent(artwork.id)}`);
 
   return (
     <div

@@ -3,7 +3,8 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://jilartistepeintre.fr',
+  site: process.env.ASTRO_SITE || 'https://jilartistepeintre.fr',
+  base: process.env.ASTRO_BASE || undefined,
   trailingSlash: 'ignore',
   integrations: [react()],
   vite: {

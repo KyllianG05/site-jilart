@@ -1,3 +1,5 @@
+import { withBase } from '../utils/url';
+
 export type SeriesId =
   | 'je-sais'
   | 'de-moi-selles'
@@ -39,7 +41,7 @@ export interface Artwork {
   keywords?: string[];
 }
 
-export const SERIES: SeriesMeta[] = [
+const RAW_SERIES: SeriesMeta[] = [
   {
     id: 'je-sais',
     title: '« Je sais… »',
@@ -102,7 +104,7 @@ export const SERIES: SeriesMeta[] = [
   },
 ];
 
-export const UNIVERSES = [
+const RAW_UNIVERSES = [
   {
     anchor: 'Je-sais' as LegacyAnchor,
     title: 'Je sais…',
@@ -141,7 +143,7 @@ export const UNIVERSES = [
   },
 ];
 
-export const ARTWORKS: Artwork[] = [
+const RAW_ARTWORKS: Artwork[] = [
   // ======================== 1. SÉRIE « JE SAIS… » (23) ========================
   {
     id: 'crepuscule',
@@ -1063,6 +1065,21 @@ export const ARTWORKS: Artwork[] = [
     keywords: ['Cyril', 'demain', 'écologie', 'portrait'],
   },
 ];
+
+export const SERIES: SeriesMeta[] = RAW_SERIES.map((s) => ({
+  ...s,
+  coverImage: withBase(s.coverImage),
+}));
+
+export const UNIVERSES = RAW_UNIVERSES.map((u) => ({
+  ...u,
+  image: withBase(u.image),
+}));
+
+export const ARTWORKS: Artwork[] = RAW_ARTWORKS.map((a) => ({
+  ...a,
+  image: withBase(a.image),
+}));
 
 export const SERIES_MAP: Record<SeriesId, SeriesMeta> = Object.fromEntries(
   SERIES.map((s) => [s.id, s])
