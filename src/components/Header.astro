@@ -1,0 +1,180 @@
+---
+import { SITE_INFO } from '../data/site';
+
+interface Props {
+  currentPath: string;
+  darkHeader?: boolean;
+}
+
+const { currentPath } = Astro.props;
+
+const navLinks = [
+  { href: '/', label: 'Accueil' },
+  { href: '/galerie/', label: 'Galerie (56)' },
+  { href: '/demarche/', label: 'Démarche & Matières' },
+  { href: '/#expositions', label: 'Expositions 2026' },
+  { href: '/contact/', label: 'Contact' },
+];
+
+function isActive(href: string) {
+  if (href === '/') return currentPath === '/';
+  if (href.startsWith('/#')) return false;
+  return currentPath.startsWith(href.replace(/\/$/, ''));
+}
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-40 border-b border-kraft/40 bg-linen/90 backdrop-blur-md transition-all duration-300"
+>
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8 lg:px-10">
+    <!-- Identité / Signature Jil -->
+    <a
+      href="/"
+      class="group flex items-center gap-3.5 focus:outline-none"
+      aria-label="Jil Artiste Peintre — Retour à l'accueil"
+    >
+      <img
+        src="/images/brand/logo-jil-dark.png"
+        alt="Signature Jil Artiste Peintre"
+        width="54"
+        height="59"
+        class="h-12 w-auto transition-transform duration-300 group-hover:scale-105"
+      />
+      <div class="hidden sm:block">
+        <span class="block font-serif text-xl font-semibold tracking-wide text-ink">
+          Jil · Artiste Peintre
+        </span>
+        <span class="block text-[11px] uppercase tracking-[0.2em] text-stone">
+          Matières de seconde vie · Provence
+        </span>
+      </div>
+    </a>
+
+    <!-- Navigation Desktop -->
+    <nav class="hidden items-center gap-7 md:flex" aria-label="Navigation principale">
+      {
+        navLinks.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <a
+              href={item.href}
+              class:list={[
+                'relative py-1 text-sm font-medium tracking-wide transition-colors',
+                active
+                  ? 'text-ochre after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-full after:bg-ochre'
+                  : 'text-ink/80 hover:text-ink',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <!-- Actions droite -->
+    <div class="hidden items-center gap-3 md:flex">
+      <a
+        href={SITE_INFO.instagramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-kraft/70 text-ink/75 transition hover:border-ink hover:text-ink"
+        aria-label="Instagram @jil.artiste.peintre"
+        title="Suivre sur Instagram @jil.artiste.peintre"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+        </svg>
+      </a>
+      <a
+        href="/contact/"
+        class="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-linen transition hover:bg-ochre"
+      >
+        Acquérir / Écrire
+      </a>
+    </div>
+
+    <!-- Bouton Menu Mobile -->
+    <button
+      id="mobile-menu-btn"
+      type="button"
+      class="inline-flex items-center justify-center rounded-full border border-kraft/70 p-2.5 text-ink md:hidden"
+      aria-label="Ouvrir le menu"
+      aria-expanded="false"
+    >
+      <svg id="icon-menu-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+      </svg>
+      <svg id="icon-menu-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Menu Mobile déroulant -->
+  <div
+    id="mobile-menu"
+    class="hidden border-t border-kraft/40 bg-linen px-6 py-6 md:hidden"
+  >
+    <nav class="flex flex-col gap-4" aria-label="Navigation mobile">
+      {
+        navLinks.map((item) => (
+          <a
+            href={item.href}
+            class="mobile-nav-link font-serif text-2xl font-medium text-ink transition hover:text-ochre"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <div class="mt-4 flex flex-wrap items-center gap-3 border-t border-kraft/40 pt-5">
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center rounded-full bg-ink px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-linen"
+        >
+          Demande d’acquisition
+        </a>
+        <a
+          href={SITE_INFO.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-full border border-kraft px-4 py-2.5 text-xs font-medium text-ink"
+        >
+          Instagram {SITE_INFO.instagramHandle}
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-menu-open');
+  const iconClose = document.getElementById('icon-menu-close');
+
+  if (btn && menu && iconOpen && iconClose) {
+    btn.addEventListener('click', () => {
+      const isHidden = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !isHidden);
+      iconOpen.classList.toggle('hidden', isHidden);
+      iconClose.classList.toggle('hidden', !isHidden);
+      btn.setAttribute('aria-expanded', String(isHidden));
+    });
+
+    menu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        menu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+</script>

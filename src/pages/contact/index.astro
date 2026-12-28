@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactForm from '../../components/ContactForm';
+import { SITE_INFO } from '../../data/site';
+---
+
+<BaseLayout
+  title="Contact & Acquisition — Jil Artiste Peintre"
+  description="Contactez Jil, artiste peintre dans le Var (83), pour toute demande d’acquisition d’une œuvre originale, commande personnalisée ou proposition d’exposition."
+  canonicalPath="/contact/"
+  ogImage="/images/artist/portrait-contact.jpg"
+>
+  <section class="border-b border-kraft/50 bg-linen-deep/60 py-14 sm:py-20 kraft-ribs">
+    <div class="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
+      <div class="max-w-2xl">
+        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-ochre">
+          Échangeons ensemble
+        </span>
+        <h1 class="mt-3 font-serif text-4xl font-semibold text-ink sm:text-6xl">
+          Contactez-moi
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-stone sm:text-lg">
+          Je suis à votre disposition pour toute demande de renseignements sur un tableau, une collaboration, une exposition ou une commande particulière.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 sm:py-20">
+    <div class="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
+      <div class="grid items-start gap-12 lg:grid-cols-12">
+        <!-- Colonne gauche : Portrait & Coordonnées vérifiées -->
+        <div class="space-y-8 lg:col-span-5">
+          <div class="overflow-hidden rounded-3xl border border-kraft/70 bg-linen-deep p-3 shadow-md">
+            <img
+              src="/images/artist/portrait-contact.jpg"
+              alt="Portrait de Jil souriante entourée de pierres naturelles en Provence"
+              width="333"
+              height="500"
+              class="max-h-[440px] w-full rounded-2xl object-cover object-top"
+            />
+          </div>
+
+          <div class="rounded-3xl border border-kraft/70 bg-linen-deep/60 p-7 space-y-6">
+            <div>
+              <h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-ochre">
+                Coordonnées directes
+              </h2>
+              <p class="mt-2 font-serif text-2xl font-semibold text-ink">
+                Jil — Artiste Peintre
+              </p>
+              <p class="text-xs text-stone">{SITE_INFO.region}</p>
+            </div>
+
+            <div class="space-y-4 text-sm">
+              <a
+                href={`mailto:${SITE_INFO.email}`}
+                class="flex items-center gap-3.5 rounded-2xl border border-kraft/70 bg-linen p-4 transition hover:border-ochre"
+              >
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ochre/10 text-ochre">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </span>
+                <div>
+                  <span class="block text-[11px] uppercase tracking-wider text-stone">Courriel direct</span>
+                  <span class="font-semibold text-ink">{SITE_INFO.email}</span>
+                </div>
+              </a>
+
+              <a
+                href={SITE_INFO.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center gap-3.5 rounded-2xl border border-kraft/70 bg-linen p-4 transition hover:border-ochre"
+              >
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ochre/10 text-ochre">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                  </svg>
+                </span>
+                <div>
+                  <span class="block text-[11px] uppercase tracking-wider text-stone">Instagram & Facebook</span>
+                  <span class="font-semibold text-ink">{SITE_INFO.instagramHandle}</span>
+                </div>
+              </a>
+            </div>
+
+            <div class="border-t border-kraft/50 pt-5 text-xs leading-relaxed text-stone">
+              <strong class="font-semibold text-ink">Modalités d’acquisition :</strong> chaque tableau est une pièce originale unique, signée et accompagnée de son certificat d’authenticité. Remise en main propre possible dans le Var (83) ou expédition protégée en France et en Europe.
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne droite : Formulaire interactif pré-remplissable -->
+        <div class="lg:col-span-7">
+          <ContactForm client:load />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

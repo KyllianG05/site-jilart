@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_INFO } from '../../data/site';
+---
+
+<BaseLayout
+  title="Mentions légales & Confidentialité — Jil Artiste Peintre"
+  description="Mentions légales, droits d’auteur et politique de confidentialité du site officiel jilartistepeintre.fr."
+  canonicalPath="/mentions-legales/"
+>
+  <section class="py-16 sm:py-24">
+    <div class="mx-auto max-w-3xl px-6 sm:px-8">
+      <span class="text-xs font-semibold uppercase tracking-[0.2em] text-ochre">
+        Informations réglementaires
+      </span>
+      <h1 class="mt-2 font-serif text-4xl font-semibold text-ink sm:text-5xl">
+        Mentions légales & RGPD
+      </h1>
+
+      <div class="mt-10 space-y-8 text-sm leading-relaxed text-ink/85">
+        <div>
+          <h2 class="font-serif text-2xl font-semibold text-ink">1. Éditeur du site</h2>
+          <p class="mt-2">
+            Le site <strong>{SITE_INFO.url}</strong> est le site officiel de l’artiste peintre <strong>Jil</strong> ({SITE_INFO.region}).<br />
+            Contact par courriel : <a href={`mailto:${SITE_INFO.email}`} class="font-medium text-ochre underline">{SITE_INFO.email}</a>
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-serif text-2xl font-semibold text-ink">2. Propriété intellectuelle & Droits d’auteur</h2>
+          <p class="mt-2">
+            L’ensemble des œuvres picturales, photographies, textes, logos et éléments graphiques présentés sur ce site sont protégés par le Code de la propriété intellectuelle et demeurent la propriété exclusive de <strong>Jil — Artiste Peintre</strong>.
+          </p>
+          <p class="mt-2">
+            Toute reproduction, représentation, modification, publication ou adaptation de tout ou partie des œuvres ou contenus du site, quel que soit le moyen ou le procédé utilisé (y compris l’entraînement de systèmes d’intelligence artificielle générative), est strictement interdite sans autorisation écrite préalable de l’artiste.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-serif text-2xl font-semibold text-ink">3. Données personnelles & Cookies</h2>
+          <p class="mt-2">
+            Ce site a été conçu dans le respect total de votre vie privée : il ne dépose <strong>aucun cookie publicitaire ni traceur tiers</strong>.
+          </p>
+          <p class="mt-2">
+            Les informations que vous transmettez volontairement par courriel ou via le formulaire de contact et d’inscription à la lettre d’actualité sont utilisées exclusivement par Jil pour répondre à vos demandes ou vous informer de ses expositions. Elles ne sont jamais cédées à des tiers. Conformément au RGPD, vous pouvez demander l’accès, la rectification ou la suppression de vos coordonnées à tout moment en écrivant à <a href={`mailto:${SITE_INFO.email}`} class="font-medium text-ochre underline">{SITE_INFO.email}</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

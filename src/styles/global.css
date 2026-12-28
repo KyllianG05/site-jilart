@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-linen: #F6F2EA;
+  --color-linen-deep: #ECE5D7;
+  --color-kraft: #D8C7AE;
+  --color-kraft-dark: #A68863;
+  --color-ochre: #B85D3B;
+  --color-ochre-hover: #9E4B2C;
+  --color-gold: #C89B54;
+  --color-sage: #586951;
+  --color-ink: #191715;
+  --color-charcoal: #23201D;
+  --color-stone: #686159;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-linen);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-linen);
+  }
+
+  ::selection {
+    background-color: #B85D3B;
+    color: #F6F2EA;
+  }
+}
+
+/* Subtle corrugated kraft vertical rhythm accent */
+.kraft-ribs {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(166, 136, 99, 0.10) 0px,
+    rgba(166, 136, 99, 0.10) 2px,
+    transparent 2px,
+    transparent 8px
+  );
+}
+
+.kraft-ribs-dark {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(216, 199, 174, 0.05) 0px,
+    rgba(216, 199, 174, 0.05) 2px,
+    transparent 2px,
+    transparent 9px
+  );
+}
+
+/* Fine museum frame drop shadow */
+.artwork-shadow {
+  box-shadow:
+    0 2px 5px rgba(25, 23, 21, 0.08),
+    0 18px 38px -12px rgba(25, 23, 21, 0.22);
+}
+
+.artwork-shadow-dark {
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.45),
+    0 24px 48px -12px rgba(0, 0, 0, 0.65);
+}

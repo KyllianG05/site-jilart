@@ -1,0 +1,432 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FeaturedShowcase from '../components/FeaturedShowcase';
+import NewsletterBox from '../components/NewsletterBox';
+import { ARTWORKS, UNIVERSES } from '../data/artworks';
+import { EXHIBITIONS, MATERIALS_PHILOSOPHY, SITE_INFO, TESTIMONIALS } from '../data/site';
+
+const availableCount = ARTWORKS.filter((a) => !a.sold).length;
+---
+
+<BaseLayout
+  title="Jil — Artiste Peintre | Œuvres originales sur bois, carton kraft & toile"
+  description="Jil, artiste peintre engagée en Provence (Var). Découvrez 56 peintures originales célébrant le vivant sur matériaux de seconde vie : bois brut, carton kraft cannelé et toile."
+  canonicalPath="/"
+>
+  <!-- ==================== HERO ÉDITORIAL ==================== -->
+  <section class="relative overflow-hidden border-b border-kraft/50 bg-linen pt-8 pb-16 sm:pt-14 sm:pb-24">
+    <!-- Subtle Kraft Corrugated Strip on Right Edge -->
+    <div class="pointer-events-none absolute inset-y-0 right-0 hidden w-1/3 kraft-ribs lg:block" />
+
+    <div class="relative mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
+      <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <!-- Colonne Texte Manifeste -->
+        <div class="lg:col-span-6">
+          <div class="inline-flex items-center gap-2.5 rounded-full border border-kraft bg-linen-deep/80 px-4 py-1.5 text-xs font-medium text-ink">
+            <span class="h-2 w-2 rounded-full bg-ochre"></span>
+            <span>Artiste Peintre · Matières de seconde vie · Var (83)</span>
+          </div>
+
+          <h1 class="mt-6 font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-6xl lg:text-[3.85rem]">
+            Peindre les <em class="font-normal italic text-ochre">cris silencieux</em> des porteurs de vie.
+          </h1>
+
+          <p class="mt-6 max-w-xl text-base leading-relaxed text-stone sm:text-lg">
+            Entre projections colorées et douceur du ressenti, <strong class="font-semibold text-ink">Jil</strong> révèle la force nichée dans la fragilité du vivant — sur bois récupéré, carton kraft cannelé déchiré et grands formats sur toile.
+          </p>
+
+          <!-- Boutons d'action -->
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a
+              href="/galerie/"
+              class="inline-flex items-center gap-2.5 rounded-full bg-ink px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-linen transition hover:bg-ochre"
+            >
+              Explorer la Galerie ({ARTWORKS.length} œuvres)
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="/#expositions"
+              class="inline-flex items-center gap-2 rounded-full border border-kraft-dark/60 bg-linen-deep/60 px-6 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-ink transition hover:border-ink"
+            >
+              Expositions 2026
+            </a>
+          </div>
+
+          <!-- Compteurs clés d'atelier -->
+          <dl class="mt-12 grid grid-cols-3 gap-6 border-t border-kraft/60 pt-7">
+            <div>
+              <dt class="text-[11px] uppercase tracking-[0.16em] text-stone">Catalogue</dt>
+              <dd class="mt-1 font-serif text-3xl font-semibold text-ink">{ARTWORKS.length} œuvres</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] uppercase tracking-[0.16em] text-stone">Disponibles</dt>
+              <dd class="mt-1 font-serif text-3xl font-semibold text-ochre">{availableCount} pièces</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] uppercase tracking-[0.16em] text-stone">Supports</dt>
+              <dd class="mt-1 font-serif text-2xl font-semibold text-ink sm:text-3xl">Bois · Kraft · Toile</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Colonne Visuelle : Portrait lumière dorée + vignette d'œuvre -->
+        <div class="relative lg:col-span-6">
+          <div class="relative overflow-hidden rounded-3xl border border-kraft/70 bg-linen-deep p-3 shadow-xl">
+            <img
+              src="/images/artist/hero-jil-clean.jpg"
+              alt="Jil, artiste peintre assise dans les collines de Provence tenant une œuvre sur bois"
+              width="1200"
+              height="740"
+              class="h-[370px] w-full rounded-2xl object-cover object-center sm:h-[460px]"
+            />
+          </div>
+
+          <!-- Encart flottant œuvre signature -->
+          <a
+            href="/galerie/?oeuvre=crepuscule"
+            class="group mt-4 flex items-center gap-4 rounded-2xl border border-kraft/80 bg-linen/95 p-3.5 shadow-lg backdrop-blur-md transition hover:border-ochre sm:absolute sm:-bottom-6 sm:left-6 sm:mt-0 sm:max-w-sm"
+          >
+            <img
+              src="/images/oeuvres/je-sais/crepuscule.jpg"
+              alt="Crépuscule — Acrylique sur bois par Jil"
+              width="120"
+              height="70"
+              class="h-14 w-24 shrink-0 rounded-lg object-cover shadow-sm"
+            />
+            <div>
+              <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-ochre">
+                Œuvre à la une · Série Je sais…
+              </span>
+              <p class="font-serif text-lg font-semibold text-ink group-hover:text-ochre">
+                « Crépuscule… » · 125 × 73 cm
+              </p>
+              <p class="text-[11px] text-stone">Acrylique sur bois · Voir en HD →</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DÉMARCHE ARTISTIQUE ==================== -->
+  <section class="py-20 sm:py-28">
+    <div class="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
+      <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <!-- Portrait Atelier avec Orang -->
+        <div class="lg:col-span-5">
+          <div class="relative mx-auto max-w-md">
+            <div class="absolute -inset-3 -z-10 rounded-3xl bg-linen-deep kraft-ribs" />
+            <div class="overflow-hidden rounded-2xl border border-kraft/60 bg-linen p-3 shadow-md">
+              <img
+                src="/images/artist/portrait-atelier.jpg"
+                alt="Jil tenant son tableau Orang peint sur planches de bois récupéré"
+                width="333"
+                height="500"
+                loading="lazy"
+                class="w-full rounded-xl object-cover"
+              />
+            </div>
+            <p class="mt-3 text-center text-xs italic text-stone">
+              Jil et l’œuvre « Orang… » (Acrylique sur planches de bois, 42 × 59 cm)
+            </p>
+          </div>
+        </div>
+
+        <!-- Texte de présentation intégral de Jil -->
+        <div class="lg:col-span-7">
+          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-ochre">
+            L’émotion & l’engagement au cœur du geste
+          </span>
+          <h2 class="mt-3 font-serif text-4xl font-semibold leading-tight text-ink sm:text-5xl">
+            Remettre au premier plan nos essentiels, dans le respect et l’humilité.
+          </h2>
+
+          <div class="mt-7 space-y-5 text-base leading-relaxed text-ink/85">
+            {SITE_INFO.manifesto.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center gap-5 border-t border-kraft/60 pt-7">
+            <img
+              src="/images/brand/logo-jil-dark.png"
+              alt="Signature Jil"
+              width="52"
+              height="57"
+              loading="lazy"
+              class="h-12 w-auto"
+            />
+            <a
+              href="/demarche/"
+              class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ochre transition hover:text-ink"
+            >
+              Découvrir le travail des matières de seconde vie
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LES 4 UNIVERS / SÉRIES ==================== -->
+  <section class="border-y border-kraft/50 bg-linen-deep/70 py-20 sm:py-24">
+    <div class="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-ochre">
+            Collections & Thématiques
+          </span>
+          <h2 class="mt-2 font-serif text-4xl font-semibold text-ink sm:text-5xl">
+            Quatre univers en résonance
+          </h2>
+        </div>
+        <a
+          href="/galerie/"
+          class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ink underline decoration-ochre underline-offset-8 transition hover:text-ochre"
+        >
+          Parcourir toute la galerie →
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          UNIVERSES.map((univ) => {
+            const count = ARTWORKS.filter((a) => univ.seriesIds.includes(a.series)).length;
+            return (
+              <a
+                href={`/galerie/#${univ.anchor}`}
+                class="group flex flex-col overflow-hidden rounded-2xl border border-kraft/70 bg-linen transition duration-300 hover:-translate-y-1 hover:border-ochre hover:shadow-xl"
+              >
+                <div class="relative aspect-[4/5] overflow-hidden bg-charcoal">
+                  <img
+                    src={univ.image}
+                    alt={`Série ${univ.title} — Jil Artiste Peintre`}
+                    loading="lazy"
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/15 to-transparent" />
+                  <span class="absolute top-3.5 right-3.5 rounded-full bg-linen/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-ink">
+                    {count} œuvres
+                  </span>
+                  <div class="absolute inset-x-4 bottom-4 text-linen">
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">
+                      {univ.subtitle}
+                    </p>
+                    <h3 class="mt-0.5 font-serif text-3xl font-semibold">
+                      {univ.title}
+                    </h3>
+                  </div>
+                </div>
+                <div class="flex flex-1 flex-col justify-between p-5">
+                  <p class="text-xs leading-relaxed text-stone">
+                    {univ.description}
+                  </p>
+                  <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-ochre group-hover:translate-x-1 transition-transform">
+                    Explorer la série <span aria-hidden="true">→</span>
+                  </span>
+                </div>
+              </a>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SÉLECTION D'ŒUVRES MAJEURES (GALERIE SOMBRE) ==================== -->
+  <section class="bg-ink py-20 text-linen sm:py-28 kraft-ribs-dark">
+    <div class="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
+      <div class="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold">
+            Accrochage sélectionné · Simulateur mural interactif
+          </span>
+          <h2 class="mt-2 font-serif text-4xl font-semibold text-linen sm:text-5xl">
+            Œuvres phares de l’atelier
+          </h2>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-linen/70">
+            Cliquez sur une œuvre pour admirer le grain du bois ou les cannelures du carton en haute définition, ou testez-la à l’échelle réelle au-dessus d’un canapé dans notre simulateur d’intérieur.
+          </p>
+        </div>
+        <a
+          href="/galerie/"
+          class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-gold/60 bg-gold/10 px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-linen transition hover:bg-gold hover:text-ink"
+        >
+          Voir les 56 tableaux →
+        </a>
+      </div>
+
+      <FeaturedShowcase client:visible />
+    </div>
+  </section>
+
+  <!-- ==================== MATIÈRES DE SECONDE VIE ==================== -->
+  <section class="py-20 sm:py-24">
+    <div class="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
+      <div class="mx-auto max-w-3xl text-center">
+        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-ochre">
+          Seconde vie & Poésie brute
+        </span>
+        <h2 class="mt-2 font-serif text-4xl font-semibold text-ink sm:text-5xl">
+          « La valeur des choses n’existe que par l’importance qu’on leur donne. »
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-stone sm:text-base">
+          Plutôt que d’effacer l’histoire du support, Jil compose avec ses aspérités : carton d’emballage déchiré à la main, planches de bois veinées ou châssis entoilés grands formats.
+        </p>
+      </div>
+
+      <div class="mt-14 grid gap-8 md:grid-cols-3">
+        {
+          MATERIALS_PHILOSOPHY.map((mat) => (
+            <div class="flex flex-col justify-between rounded-2xl border border-kraft/70 bg-linen-deep/50 p-6">
+              <div>
+                <div class="mb-5 aspect-[16/11] overflow-hidden rounded-xl bg-charcoal">
+                  <img
+                    src={mat.sampleImage}
+                    alt={mat.sampleTitle}
+                    loading="lazy"
+                    class="h-full w-full object-cover"
+                  />
+                </div>
+                <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-ochre">
+                  {mat.subtitle}
+                </span>
+                <h3 class="mt-1 font-serif text-2xl font-semibold text-ink">
+                  {mat.title}
+                </h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-stone">
+                  {mat.description}
+                </p>
+              </div>
+              <p class="mt-4 border-t border-kraft/50 pt-3 text-xs italic text-stone">
+                Illustration : « {mat.sampleTitle} »
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== AGENDA DES EXPOSITIONS 2026 ==================== -->
+  <section id="expositions" class="scroll-mt-20 border-t border-kraft/60 bg-linen-deep/80 py-20 sm:py-24">
+    <div class="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-ochre">
+            Actualité & Rencontres
+          </span>
+          <h2 class="mt-2 font-serif text-4xl font-semibold text-ink sm:text-5xl">
+            Expositions & Événements 2026
+          </h2>
+        </div>
+        <p class="max-w-md text-sm text-stone">
+          Venez découvrir le relief des œuvres en réel et échanger avec Jil lors des prochains salons et expositions en Provence.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-6 lg:grid-cols-3">
+        {
+          EXHIBITIONS.map((expo) => (
+            <article class="flex flex-col justify-between rounded-2xl border border-kraft bg-linen p-7 shadow-sm transition hover:border-ochre">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-full bg-ochre/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-ochre">
+                    {expo.type}
+                  </span>
+                  <span class="text-xs font-medium text-stone">{expo.location}</span>
+                </div>
+
+                <p class="mt-5 font-serif text-2xl font-semibold text-ochre">
+                  {expo.dateDisplay}
+                </p>
+                <h3 class="mt-1.5 font-serif text-2xl font-semibold leading-snug text-ink">
+                  {expo.title}
+                </h3>
+                <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-stone">
+                  {expo.venue}
+                </p>
+                <p class="mt-4 text-sm leading-relaxed text-stone">
+                  {expo.description}
+                </p>
+              </div>
+
+              <div class="mt-6 border-t border-kraft/50 pt-4">
+                <a
+                  href="/contact/"
+                  class="inline-flex items-center gap-1.5 text-xs font-semibold text-ink transition hover:text-ochre"
+                >
+                  Demander une invitation / infos pratiques →
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TÉMOIGNAGE & CITATION PIERRE RABHI ==================== -->
+  <section class="py-20 sm:py-24">
+    <div class="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <!-- Vos mots (Avis Google) -->
+        <div class="rounded-3xl border border-kraft/70 bg-white/70 p-8 sm:p-10 lg:col-span-7">
+          <div class="flex items-center gap-1 text-gold" aria-label="Note 5 étoiles sur 5">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            <span class="ml-2 text-xs font-semibold uppercase tracking-[0.18em] text-stone">
+              Vos mots…
+            </span>
+          </div>
+          <blockquote class="mt-5 font-serif text-2xl leading-relaxed text-ink sm:text-3xl">
+            « {TESTIMONIALS[0].quote} »
+          </blockquote>
+          <div class="mt-6 flex items-center gap-3 border-t border-kraft/40 pt-4">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-linen-deep font-serif text-lg font-bold text-ochre">
+              N
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-ink">{TESTIMONIALS[0].author}</p>
+              <p class="text-xs text-stone">{TESTIMONIALS[0].source}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Citation Pierre Rabhi & Portrait peint par Jil -->
+        <div class="flex flex-col items-center gap-6 rounded-3xl bg-ink p-8 text-linen sm:flex-row lg:col-span-5">
+          <a href="/galerie/?oeuvre=pierre" class="shrink-0">
+            <img
+              src="/images/oeuvres/portraits/pierre.jpg"
+              alt="Portrait sur toile de Pierre Rabhi peint par Jil"
+              width="140"
+              height="185"
+              loading="lazy"
+              class="h-44 w-36 rounded-xl object-cover shadow-lg ring-1 ring-white/15 transition hover:scale-105"
+            />
+          </a>
+          <div>
+            <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
+              Inspiration
+            </span>
+            <blockquote class="mt-2 font-serif text-2xl italic leading-snug text-linen">
+              « {SITE_INFO.quote.text} »
+            </blockquote>
+            <p class="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-kraft">
+              — {SITE_INFO.quote.author}
+            </p>
+            <a
+              href="/galerie/#Portraits"
+              class="mt-4 inline-block text-xs text-gold underline underline-offset-4 hover:text-linen"
+            >
+              Découvrir la série « Portraits… » →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloc Newsletter -->
+      <div class="mt-16">
+        <NewsletterBox client:visible />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
